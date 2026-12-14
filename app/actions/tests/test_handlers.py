@@ -379,3 +379,9 @@ class TestHandlersIntegration:
             
             assert "Executing 'pull_observations' action with integration ID test-id" in caplog.text
             assert "Getting observations for Username: test_user" in caplog.text 
+
+
+def test_type_description_defaults_to_the_portal_text():
+    from app import settings
+
+    assert settings.INTEGRATION_TYPE_DESCRIPTION == "Vehicle and asset locations from Galooli."
